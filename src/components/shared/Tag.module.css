@@ -1,0 +1,24 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 4px 9px;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.outline {
+  border: 1px solid color-mix(in srgb, var(--fg) 17%, transparent);
+}
+
+.filled {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}

@@ -1,0 +1,42 @@
+.slot {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  display: grid;
+  place-items: center;
+}
+
+.rounded {
+  border-radius: 14px;
+}
+
+.label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+  padding: 0 1em;
+  text-align: center;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.hoverColor .img {
+  filter: grayscale(1);
+  transition: filter 0.35s ease;
+}
+
+.hoverColor:hover .img {
+  filter: grayscale(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hoverColor .img {
+    transition: none;
+  }
+}
