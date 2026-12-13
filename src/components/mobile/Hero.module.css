@@ -1,0 +1,50 @@
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(48px, 8vw, 110px) var(--gutter) clamp(40px, 6vw, 80px);
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 20px;
+}
+
+.h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(38px, 5.6vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.faint {
+  color: color-mix(in srgb, var(--fg) 42%, transparent);
+}
+
+.lede {
+  font-family: var(--font-base);
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.6;
+  color: var(--fg-2);
+  max-width: 52ch;
+  margin: 26px 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.visual {
+  display: flex;
+  justify-content: center;
+}

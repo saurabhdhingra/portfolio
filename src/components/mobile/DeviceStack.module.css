@@ -1,0 +1,37 @@
+.stack {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  padding: 44px 0;
+}
+
+.phone {
+  flex: 0 1 auto;
+  width: clamp(120px, 20vw, 168px);
+  max-width: 208px;
+}
+
+/* Phones overlap into a stack. */
+.phone + .phone {
+  margin-left: clamp(-56px, -6vw, -28px);
+}
+
+.frame {
+  border-radius: 30px;
+  padding: 6px;
+  background: #050506;
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.screen {
+  border-radius: 24px;
+}
+
+/* Hide the third phone on very narrow screens (plan §4.4). */
+@media (max-width: 420px) {
+  .third {
+    display: none;
+  }
+}
