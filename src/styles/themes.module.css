@@ -1,0 +1,73 @@
+/*
+ * One class per route, applied to the page wrapper. Each sets the token
+ * palette from the v3 design. Derived text steps (--fg-2 … --fg-5) are
+ * opacity ramps off --fg via color-mix so they track each theme's ink.
+ *
+ * NOTE: the faint steps (--fg-4/--fg-5) are intentionally low-contrast per
+ * the design. Accessibility pass (plan §9.4) raises any that fail WCAG AA.
+ */
+
+.mobile {
+  --bg: #0b0b0c;
+  --fg: #f4f2ef;
+  --accent: #ff6a3d;
+  --accent-hover: #ff8259;
+  --surface: #121214;
+  --surface-hover: #17171a;
+  --rule: rgba(244, 242, 239, 0.1);
+
+  --font-base: var(--font-sans), system-ui, sans-serif;
+  --font-heading: var(--font-sans), system-ui, sans-serif;
+
+  --fg-2: color-mix(in srgb, var(--fg) 64%, transparent);
+  --fg-3: color-mix(in srgb, var(--fg) 55%, transparent);
+  --fg-4: color-mix(in srgb, var(--fg) 55%, transparent);
+  --fg-5: color-mix(in srgb, var(--fg) 55%, transparent);
+}
+
+.engineering {
+  --bg: #08090a;
+  --fg: #e8eaed;
+  --accent: #7fb3ff;
+  --accent-hover: #a4c9ff;
+  --surface: #101214;
+  --surface-hover: rgba(127, 179, 255, 0.04);
+  --rule: rgba(232, 234, 237, 0.12);
+
+  --font-base: var(--font-mono), ui-monospace, monospace;
+  --font-heading: var(--font-sans), system-ui, sans-serif;
+  --font-prose: var(--font-sans), system-ui, sans-serif;
+
+  --fg-2: color-mix(in srgb, var(--fg) 64%, transparent);
+  --fg-3: color-mix(in srgb, var(--fg) 55%, transparent);
+  --fg-4: color-mix(in srgb, var(--fg) 55%, transparent);
+  --fg-5: color-mix(in srgb, var(--fg) 55%, transparent);
+}
+
+.model {
+  --bg: #f7f5f1;
+  --fg: #14110f;
+  --accent: #14110f;
+  --accent-hover: color-mix(in srgb, #14110f 85%, transparent);
+  --surface: transparent;
+  --surface-hover: transparent;
+  --rule: rgba(20, 17, 15, 0.14);
+
+  --font-base: var(--font-sans), system-ui, sans-serif;
+  --font-heading: var(--font-serif), Georgia, serif;
+
+  --fg-2: color-mix(in srgb, var(--fg) 70%, transparent);
+  --fg-3: color-mix(in srgb, var(--fg) 60%, transparent);
+  --fg-4: color-mix(in srgb, var(--fg) 55%, transparent);
+  --fg-5: color-mix(in srgb, var(--fg) 55%, transparent);
+}
+
+/* Applied alongside a theme class on the page wrapper. */
+.page {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-base);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
