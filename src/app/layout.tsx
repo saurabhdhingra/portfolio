@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const sans = Space_Grotesk({
@@ -23,10 +24,6 @@ const serif = Instrument_Serif({
   style: ["normal", "italic"],
   display: "swap",
 });
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

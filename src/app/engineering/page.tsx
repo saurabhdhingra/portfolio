@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import styles from "./engineering.module.css";
 import themes from "@/styles/themes.module.css";
 import SiteHeader from "@/components/shared/SiteHeader";
+import PersonJsonLd from "@/components/shared/PersonJsonLd";
 import SiteFooter from "@/components/shared/SiteFooter";
 import Section from "@/components/shared/Section";
 import Reveal from "@/components/shared/Reveal";
@@ -19,6 +21,13 @@ import { clips } from "@/content/clips";
 import { stack } from "@/content/stack";
 import { experience } from "@/content/experience";
 
+export const metadata: Metadata = {
+  title: "Engineering",
+  description:
+    "Saurabh Dhingra — backend and AI engineer at Apna Mart. Python and Go services, event-driven jobs over RabbitMQ and Kafka, and retrieval pipelines on top of LLMs.",
+  alternates: { canonical: "/engineering" },
+};
+
 const nav = [
   { label: "domains", href: "#domains" },
   { label: "work", href: "#work" },
@@ -33,6 +42,7 @@ export default function EngineeringPage() {
 
   return (
     <div className={`${themes.engineering} ${themes.page}`}>
+      <PersonJsonLd jobTitle="Software engineer" path="/engineering" />
       <SiteHeader
         brand="saurabh.dhingra / engineering"
         nav={nav}

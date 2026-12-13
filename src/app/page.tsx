@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import styles from "./page.module.css";
 import themes from "@/styles/themes.module.css";
 import SiteHeader from "@/components/shared/SiteHeader";
+import PersonJsonLd from "@/components/shared/PersonJsonLd";
 import SiteFooter from "@/components/shared/SiteFooter";
 import Section from "@/components/shared/Section";
 import Reveal from "@/components/shared/Reveal";
@@ -17,6 +19,13 @@ import { mobileProjects } from "@/content/projects";
 import { clips } from "@/content/clips";
 import { stack } from "@/content/stack";
 
+export const metadata: Metadata = {
+  title: { absolute: "Saurabh Dhingra · Mobile developer" },
+  description:
+    "Saurabh Dhingra — mobile developer at Apna Mart shipping iOS and Android in production. Live Activities and Android Live Updates, offline-first field apps, and in-app payments.",
+  alternates: { canonical: "/" },
+};
+
 const nav = [
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
@@ -30,6 +39,7 @@ export default function MobilePage() {
 
   return (
     <div className={`${themes.mobile} ${themes.page}`}>
+      <PersonJsonLd jobTitle="Mobile application developer" path="/" />
       <SiteHeader
         brand={profile.name}
         nav={nav}
