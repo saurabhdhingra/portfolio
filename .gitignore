@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Locally-downloaded Playwright browser (not committed)
+/.browsers/
+# Playwright test output
+/test-results/
+/playwright-report/
+/tests/**/*-snapshots/

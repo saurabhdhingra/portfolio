@@ -21,8 +21,8 @@ export default function CopyEmailButton({ email }: { email: string }) {
   }
 
   return (
-    <button type="button" className={styles.ghost} onClick={copy}>
-      <span aria-hidden="true">{copied ? "Copied" : "Copy email"}</span>
+    <button type="button" className={styles.ghost} onClick={copy} aria-label="Copy email address">
+      <span>{copied ? "Copied" : "Copy email"}</span>
       <span className={styles.srOnly} role="status" aria-live="polite">
         {copied ? `${email} copied to clipboard` : ""}
       </span>

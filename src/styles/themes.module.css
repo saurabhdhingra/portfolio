@@ -60,10 +60,12 @@
   --font-base: var(--font-sans), system-ui, sans-serif;
   --font-heading: var(--font-serif), Georgia, serif;
 
-  --fg-2: color-mix(in srgb, var(--fg) 70%, transparent);
-  --fg-3: color-mix(in srgb, var(--fg) 60%, transparent);
-  --fg-4: color-mix(in srgb, var(--fg) 55%, transparent);
-  --fg-5: color-mix(in srgb, var(--fg) 55%, transparent);
+  /* On the light theme, lower opacity = lighter text = less contrast, so the
+     faint steps are kept higher than the dark themes to pass WCAG AA (§9.4). */
+  --fg-2: color-mix(in srgb, var(--fg) 72%, transparent);
+  --fg-3: color-mix(in srgb, var(--fg) 66%, transparent);
+  --fg-4: color-mix(in srgb, var(--fg) 64%, transparent);
+  --fg-5: color-mix(in srgb, var(--fg) 64%, transparent);
 
   --header-bg: rgba(247, 245, 241, 0.85);
 }

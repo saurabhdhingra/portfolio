@@ -16,8 +16,27 @@ bun install            # install deps
 bun run dev            # dev server at http://localhost:3000  (works under Bun)
 bunx tsc --noEmit      # type-check
 bun run lint           # eslint
-bunx playwright test   # smoke + screenshot + axe (runs against `next dev`)
+bun run verify         # Bun-native smoke + screenshot + axe over raw CDP (USE THIS locally)
+bun run test           # Playwright suite — Node/CI only (see below)
 ```
+
+### ⚠️ Playwright can't run under Bun — use `bun run verify`
+
+`bunx playwright test` does NOT work under Bun: the browser launch crashes
+(Bun mis-passes the debugging-pipe file descriptors) and `connectOverCDP`
+hangs (WebSocket client). `tests/smoke.spec.ts` is the canonical suite and
+runs under Node / CI.
+
+For local verification under Bun, `bun run verify` (`scripts/verify.ts`)
+drives the same `chrome-headless-shell` over **raw CDP** with Bun's native
+WebSocket and performs the identical checks: HTTP 200, single `<h1>`, anchor
+targets exist, no `/model` link on public routes, `/model` noindex,
+reduced-motion reveal, and axe (no serious/critical). It writes full-page
+screenshots to `test-results/screens/{route}-{360,768,1440}.png`.
+
+The browser binary lives in `.browsers/` (downloaded with curl because Bun
+can't fetch Playwright's CDN). It must be launched from its own directory
+with `--in-process-gpu` or it fails to load `icudtl.dat`.
 
 ### ⚠️ Local production build is blocked under Bun
 
