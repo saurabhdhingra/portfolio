@@ -77,6 +77,8 @@ export type Digital = {
 };
 
 export type ModelContent = {
+  /** Italic serif tagline under the name. '—' placeholder until filled. */
+  tagline?: string;
   stats: Stat[];
   folio: Folio[];
   digitals: Digital[];

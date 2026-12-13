@@ -32,7 +32,7 @@ export default function ContactBlock({
   return (
     <div className={styles.block}>
       <h2 className={styles.heading}>{heading}</h2>
-      <p className={styles.copy}>{copy}</p>
+      {copy && <p className={styles.copy}>{copy}</p>}
 
       <div className={styles.actions}>
         <Button href={mailto} variant={primaryVariant}>

@@ -1,0 +1,32 @@
+.list {
+  margin: 0;
+  max-width: 520px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.k {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.v {
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--fg);
+  margin: 0;
+}

@@ -1,0 +1,24 @@
+.hero {
+  padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(20px, 3vw, 36px);
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(40px, 10.2vw, 152px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  margin: 0 0 clamp(20px, 3vw, 40px);
+}
+
+.heroImage {
+  min-height: 260px;
+}
+
+.tagline {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(18px, 2.4vw, 28px);
+  color: var(--fg-2);
+  margin: clamp(16px, 2vw, 28px) 0 0;
+}
