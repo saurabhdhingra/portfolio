@@ -1,0 +1,42 @@
+.hero {
+  padding: clamp(56px, 9vw, 130px) var(--gutter) clamp(44px, 6vw, 80px);
+}
+
+.inner {
+  max-width: 900px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 22px;
+}
+
+.h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(36px, 5.8vw, 78px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+  margin: 0;
+}
+
+.lede {
+  font-family: var(--font-prose);
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.6;
+  color: var(--fg-2);
+  max-width: 60ch;
+  margin: 26px 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}

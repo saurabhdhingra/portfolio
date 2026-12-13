@@ -1,0 +1,17 @@
+.twoUpSection {
+  padding: var(--section-pad-y) var(--gutter);
+}
+
+.twoUp {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.blockEyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin: 0 0 20px;
+}
