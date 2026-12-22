@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Saurabh Dhingra
 
-## Getting Started
+A personal portfolio site with two public faces — **mobile** (`/`) and **engineering**
+(`/engineering`) — plus an unlinked, `noindex` `/model` route. Built with **Next.js 16 (App
+Router)**, React 19, and TypeScript. Editorial, content-driven, and fully static.
 
-First, run the development server:
+![Mobile route](docs/screenshots/mobile-1440.png)
+
+## Highlights
+
+- **Content-driven** — every fact lives in `src/content/*.ts`; components hold no copy.
+- **Three themed routes** — a token palette is applied per route via `src/styles/themes.module.css`.
+- **Accessible & fast** — static generation, scroll-reveal with a no-JS fallback, axe-clean
+  (no serious/critical violations), responsive from 360→1440.
+- **Verified** — `bun run verify` drives a headless browser over raw CDP for smoke + screenshot +
+  accessibility checks.
+
+## Quickstart
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev            # http://localhost:3000
+bunx tsc --noEmit      # type-check
+bun run verify         # screenshots + a11y (test-results/screens/)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> Toolchain is **Bun 1.3.9**. `next build` does **not** run under Bun (a Bun↔Next 16 runtime
+> incompatibility) — the production build runs on Vercel's Node infra, or locally with Node
+> (`npm run build`). See [CLAUDE.md](CLAUDE.md) for the full toolchain notes.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📚 Docs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** — deploy to Vercel and connect your Namecheap domain.
+- **[docs/CONTENT.md](docs/CONTENT.md)** — how to edit copy and add images / résumé PDFs.
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Purpose |
+|---|---|
+| `/` | Mobile developer portfolio (default) |
+| `/engineering` | Backend / engineering portfolio |
+| `/model` | Separate unlinked route (`noindex`) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/                 # routes: /, /engineering, /model + sitemap/robots/OG images
+├── components/
+│   ├── shared/          # header, footer, Reveal, MediaSlot, Section, lists, ...
+│   ├── mobile/          # the / route
+│   ├── engineering/     # the /engineering route
+│   └── model/           # the /model route
+├── content/             # ← all copy & data (edit these)
+├── lib/site.ts          # site-wide constants
+└── styles/themes.module.css
+public/
+├── images/              # project / editorial images (see CONTENT.md)
+└── resume/              # résumé PDFs
+```
